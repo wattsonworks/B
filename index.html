@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>לה בופה · שולחן המחר — ערכו את ארוחת הבוקר שלכם בצפת</title>
+  <meta name="description" content="שולחן המחר של לה בופה — ערכו את שולחן ארוחת הבוקר של מחר בעצמכם, צלחת אחר צלחת, והלילה מעל צפת יהפוך לזריחה. The Way Inn, העיר העתיקה.">
+  <!-- Interactive concept for the live business page — kept out of the index so it never competes with wattsonworks.github.io/labuffet -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://wattsonworks.github.io/B/">
+  <meta name="theme-color" content="#101b2a">
+  <meta property="og:title" content="לה בופה · שולחן המחר">
+  <meta property="og:description" content="ערכו את שולחן הבוקר של מחר — וצפו בלילה מעל צפת הופך לזריחה.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wattsonworks.github.io/B/">
+  <meta property="og:image" content="https://wattsonworks.github.io/B/img/buffet-table.jpg">
+  <link rel="icon" href="img/logo.webp" type="image/webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/buffet-table.jpg">
+  <noscript><style>
+    .preloader{display:none}
+    [data-reveal]{opacity:1!important;transform:none!important}
+    .game-sec,.city-sec{display:none}
+    .nojs-note{display:block!important}
+  </style></noscript>
+
+  <style>
+    :root{
+      --plaster:#f3ecdf;
+      --ink:#2b251c;
+      --soft:#6f675a;
+      --faint:#8d8474;
+      --blue:#34678a;
+      --night:#101b2a;
+      --night-2:#0a131f;
+      --brass:#b98f4e;
+      --brass-bright:#e3b05e;
+      --ivory:#f6f0e4;
+      --line-d:rgba(246,240,228,.16);
+      --line-l:rgba(43,37,28,.16);
+      --serif:"Frank Ruhl Libre",Georgia,serif;
+      --sans:"Heebo",system-ui,sans-serif;
+      --pad:clamp(1.1rem,4vw,4rem);
+      --dawn:0;
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html.lenis,html.lenis body{height:auto}
+    .lenis.lenis-smooth{scroll-behavior:auto!important}
+    body{
+      background:var(--night);
+      color:var(--ivory);
+      font-family:var(--sans);
+      font-weight:300;
+      line-height:1.75;
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+    body::after{
+      content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.06;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    }
+    ::selection{background:var(--brass);color:var(--night)}
+    img{display:block;max-width:100%;height:auto}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--brass-bright);outline-offset:4px;border-radius:3px}
+    .wrap{max-width:1400px;margin-inline:auto;padding-inline:var(--pad)}
+    .ltr{direction:ltr;unicode-bidi:isolate}
+    .nw{white-space:nowrap}
+    .caps{font-weight:400;font-size:.7rem;letter-spacing:.32em;color:rgba(246,240,228,.55)}
+    .star{color:var(--brass-bright)}
+    .skip{position:fixed;inset-inline-start:1rem;top:-4rem;z-index:300;background:var(--brass);color:var(--night);padding:.6rem 1.2rem;border-radius:99px;transition:top .2s}
+    .skip:focus{top:1rem}
+    .nojs-note{display:none;padding:6rem var(--pad);text-align:center;font-size:1.1rem}
+    .nojs-note a{color:var(--brass-bright);border-bottom:1px solid currentColor}
+
+    /* ---------- preloader ---------- */
+    .preloader{position:fixed;inset:0;z-index:200;background:var(--night-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem}
+    .pre-sign{background:var(--ivory);border-radius:16px;padding:1.3rem 2rem 1rem;box-shadow:0 24px 70px rgba(0,0,0,.5);clip-path:circle(0% at 50% 42%)}
+    .pre-sign img{width:min(46vw,210px)}
+    .pre-word{font-family:var(--serif);font-weight:500;letter-spacing:.42em;font-size:.78rem;color:rgba(246,240,228,.6);padding-inline-start:.42em;opacity:0}
+    .pre-curve{position:absolute;top:100%;left:0;width:100%;height:12vh;pointer-events:none}
+
+    /* ---------- header ---------- */
+    .site-head{position:fixed;inset-inline:0;top:0;z-index:140;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem var(--pad);background:linear-gradient(180deg,rgba(10,19,31,.85),rgba(10,19,31,0));transition:background .4s}
+    .brand{display:flex;align-items:center;gap:.75rem}
+    .brand .b-logo{width:40px;height:40px;border-radius:50%;background:var(--ivory);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+    .brand .b-logo img{width:78%;height:auto}
+    .brand .b-txt{display:flex;flex-direction:column;line-height:1.12}
+    .brand b{font-family:var(--serif);font-weight:900;font-size:1.12rem}
+    .brand span{font-size:.58rem;letter-spacing:.28em;opacity:.7}
+    .clock-chip{display:flex;align-items:center;gap:.55rem;border:1px solid var(--line-d);border-radius:99px;padding:.42rem 1rem;font-size:.76rem;letter-spacing:.06em;color:rgba(246,240,228,.85)}
+    .clock-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--brass-bright);animation:pulse 2.4s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+    .head-actions{display:flex;align-items:center;gap:.7rem}
+    .head-skip{font-size:.74rem;letter-spacing:.12em;color:rgba(246,240,228,.7);border-bottom:1px solid var(--line-d);padding-bottom:2px;transition:color .25s,border-color .25s}
+    .head-skip:hover{color:var(--brass-bright);border-color:var(--brass-bright)}
+    .head-wa{display:inline-flex;align-items:center;gap:.5rem;background:var(--brass);color:var(--night);border-radius:99px 99px 14px 14px;padding:.55rem 1.25rem;font-size:.8rem;font-weight:400;transition:background .3s,box-shadow .3s}
+    .head-wa:hover{background:var(--brass-bright);box-shadow:0 8px 24px rgba(185,143,78,.35)}
+    .head-wa svg{width:15px;height:15px}
+    @media (max-width:740px){.clock-chip{display:none}.head-skip{display:none}.brand span{display:none}}
+
+    /* ---------- city ---------- */
+    .city-sec{position:relative;height:300vh;background:var(--night)}
+    .city-stage{position:sticky;top:0;height:100svh;overflow:hidden}
+    .sky{position:absolute;inset:0}
+    .sky-day{background:linear-gradient(180deg,#bcd7ea 0%,#e8d9b8 55%,#f0dab9 100%)}
+    .sky-dusk{background:linear-gradient(180deg,#d9a06e 0%,#c79a7e 45%,#e9cda8 100%);opacity:0}
+    .sky-night{background:linear-gradient(180deg,#0a1420 0%,#13243a 55%,#1d2f47 100%);opacity:0}
+    #cityCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .city-stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+      background:radial-gradient(115% 90% at 50% 42%,transparent 55%,rgba(5,10,18,.34) 100%)}
+    .city-thru{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+      background:radial-gradient(58% 72% at 50% 62%,#ffdf9e 0%,rgba(16,27,42,.94) 60%,var(--night) 100%)}
+    .city-fallback{position:absolute;inset:0;display:none;background:linear-gradient(180deg,#0a1420,#1d2f47)}
+
+    .city-intro{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--pad);pointer-events:none}
+    .intro-sign{background:var(--ivory);border-radius:14px;padding:.95rem 1.5rem .7rem;box-shadow:0 18px 55px rgba(0,0,0,.45)}
+    .intro-sign img{width:min(38vw,168px)}
+    .city-intro h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10.5vw,8rem);line-height:1.04;margin-top:1.6rem}
+    .city-intro h1 em{font-style:normal;display:block;font-size:.36em;font-weight:500;letter-spacing:.3em;color:var(--brass-bright);margin-top:.5rem}
+    .now-line{margin-top:1.5rem;font-size:clamp(.88rem,1.4vw,1.05rem);color:rgba(246,240,228,.85)}
+    .now-line b{font-family:var(--serif);color:var(--brass-bright);font-weight:700}
+    .go-line{margin-top:.4rem;font-size:.92rem;color:rgba(246,240,228,.6)}
+    .scroll-cue{position:absolute;z-index:3;bottom:clamp(2.2rem,6vh,4rem);inset-inline-start:50%;transform:translateX(50%);display:flex;flex-direction:column;align-items:center;gap:.6rem;font-size:.62rem;letter-spacing:.3em;color:rgba(246,240,228,.55)}
+    .scroll-cue i{width:1px;height:46px;background:var(--line-d);position:relative;overflow:hidden}
+    .scroll-cue i::after{content:"";position:absolute;inset-inline:0;top:-50%;height:50%;background:var(--brass-bright);animation:drop 1.9s cubic-bezier(.76,0,.24,1) infinite}
+    @keyframes drop{to{top:110%}}
+
+    .city-cap{position:absolute;z-index:3;max-width:20em;opacity:0;transform:translateY(24px)}
+    .city-cap h3{font-family:var(--serif);font-weight:900;font-size:clamp(1.6rem,3.8vw,2.9rem);line-height:1.25}
+    .city-cap p{color:rgba(246,240,228,.75);margin-top:.6rem;font-size:.93rem}
+    .cap-a{top:clamp(6rem,13vh,8.5rem);inset-inline-start:var(--pad)}
+    .cap-b{bottom:clamp(3.2rem,8vh,5.5rem);inset-inline-end:var(--pad);background:rgba(16,27,42,.78);backdrop-filter:blur(6px);border:1px solid var(--line-d);border-radius:46% 46% 12px 12px / 20% 20% 12px 12px;padding:1.9rem 1.6rem 1.4rem;max-width:22em}
+    .cap-b b{font-family:var(--serif);font-weight:700;font-size:1.08rem;display:block;margin-bottom:.2rem;color:var(--brass-bright)}
+    @media (max-width:880px){.cap-a{inset-inline-end:var(--pad)}.cap-b{inset-inline-start:var(--pad)}}
+
+    /* ---------- game ---------- */
+    .game-sec{position:relative;padding:clamp(4.5rem,10vh,7rem) 0 clamp(4rem,9vh,6.5rem);overflow:hidden;
+      background:linear-gradient(180deg,var(--night) 0%,#16273d 100%)}
+    .game-sky{position:absolute;inset:0;pointer-events:none}
+    .game-sky .g-night{position:absolute;inset:0;background:linear-gradient(180deg,#0a1420 0%,#15263c 60%,#22364e 100%);opacity:calc(1 - var(--dawn))}
+    .game-sky .g-dawn{position:absolute;inset:0;background:linear-gradient(180deg,#f4b97f 0%,#eecf9e 45%,#f3ecdf 100%);opacity:var(--dawn)}
+    .game-stars{position:absolute;inset:0;opacity:calc((1 - var(--dawn)) * .9);pointer-events:none;
+      background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 32% 9%,#fff,transparent),radial-gradient(1.4px 1.4px at 55% 22%,#fff,transparent),radial-gradient(1px 1px at 71% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 88% 25%,#fff,transparent),radial-gradient(1px 1px at 44% 31%,#fff,transparent),radial-gradient(1.1px 1.1px at 64% 35%,#fff,transparent),radial-gradient(.9px .9px at 22% 38%,#fff,transparent)}
+    .game-inner{position:relative;z-index:2}
+    .game-head{text-align:center;max-width:46em;margin-inline:auto}
+    .game-head .caps{color:color-mix(in srgb,var(--ivory) 55%,transparent)}
+    .game-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(2.1rem,5.6vw,4rem);line-height:1.18;margin-top:.9rem;color:color-mix(in srgb,var(--ivory) calc(100% - var(--dawn)*0%),transparent 0%)}
+    .game-head h2,.game-head .sub{transition:color .6s}
+    .game-head .sub{margin-top:.7rem;font-size:clamp(.92rem,1.3vw,1.05rem)}
+    .game-sec.is-dawn .game-head h2{color:var(--ink)}
+    .game-sec.is-dawn .game-head .sub{color:var(--soft)}
+    .game-sec.is-dawn .game-head .caps{color:rgba(43,37,28,.5)}
+    .game-head .sub{color:rgba(246,240,228,.7)}
+    .counter{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.3rem;border:1px solid var(--line-d);border-radius:99px;padding:.5rem 1.3rem;font-size:.85rem;transition:border-color .6s,color .6s,background .6s}
+    .game-sec.is-dawn .counter{border-color:var(--line-l);color:var(--ink);background:rgba(246,240,228,.5)}
+
+    .board-wrap{max-width:1060px;margin:clamp(1.8rem,4vh,2.8rem) auto 0;padding-inline:var(--pad)}
+    .board{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 34px 90px rgba(0,0,0,.45);aspect-ratio:1019/680}
+    .board>img{width:100%;height:100%;object-fit:cover;
+      filter:brightness(calc(.24 + var(--dawn) * .76)) saturate(calc(.35 + var(--dawn) * .65));
+      transition:filter .9s cubic-bezier(.22,1,.36,1)}
+    .board .tint{position:absolute;inset:0;background:linear-gradient(200deg,rgba(16,32,54,.55),rgba(16,32,54,.78));opacity:calc(1 - var(--dawn));pointer-events:none;transition:opacity .9s}
+    .board .glow{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 64%,rgba(255,214,140,.32),transparent 70%);opacity:var(--dawn);pointer-events:none;transition:opacity .9s}
+    .board-cap{display:flex;justify-content:space-between;gap:1rem;margin-top:.8rem;font-size:.74rem;letter-spacing:.12em;color:rgba(246,240,228,.5);transition:color .6s}
+    .game-sec.is-dawn .board-cap{color:rgba(43,37,28,.55)}
+
+    .token{position:absolute;z-index:3;width:clamp(50px,8.6%,92px);transform:translate(50%,-50%) scale(.4);opacity:0;border:0;background:none;cursor:pointer;pointer-events:none;
+      transition:transform .65s cubic-bezier(.34,1.45,.5,1),opacity .45s}
+    .token.on{opacity:1;transform:translate(50%,-50%) scale(1);pointer-events:auto}
+    .token .t-ph{display:block;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid var(--ivory);box-shadow:0 10px 26px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3)}
+    .token .t-ph img{width:100%;height:100%;object-fit:cover}
+    .token .t-lb{position:absolute;inset-inline:50%;bottom:-1.45rem;transform:translateX(50%);white-space:nowrap;font-size:.62rem;letter-spacing:.1em;color:var(--ivory);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+    .game-sec.is-dawn .token .t-lb{color:var(--ivory)}
+    .token:hover .t-ph{border-color:var(--brass-bright)}
+
+    .tray-zone{max-width:1060px;margin:1.6rem auto 0;padding-inline:var(--pad)}
+    .tray-label{font-size:.72rem;letter-spacing:.26em;color:rgba(246,240,228,.5);margin-bottom:.8rem;transition:color .6s}
+    .game-sec.is-dawn .tray-label{color:rgba(43,37,28,.55)}
+    .tray{display:flex;gap:clamp(.7rem,1.6vw,1.1rem);overflow-x:auto;padding:.4rem .2rem 1rem;scrollbar-width:none}
+    .tray::-webkit-scrollbar{display:none}
+    .dish{flex-shrink:0;border:0;background:none;cursor:pointer;width:clamp(74px,10vw,104px);position:relative;transition:opacity .4s,transform .4s}
+    .dish .d-ph{display:block;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:2px solid var(--line-d);transition:border-color .3s,box-shadow .3s}
+    .dish .d-ph img{width:100%;height:100%;object-fit:cover}
+    .dish:hover .d-ph{border-color:var(--brass-bright);box-shadow:0 10px 30px rgba(185,143,78,.3)}
+    .dish .d-lb{display:block;margin-top:.5rem;font-size:.7rem;letter-spacing:.06em;color:rgba(246,240,228,.8);text-align:center;transition:color .6s}
+    .game-sec.is-dawn .dish .d-lb{color:var(--soft)}
+    .dish .d-check{position:absolute;top:-2px;inset-inline-end:-2px;width:22px;height:22px;border-radius:50%;background:var(--brass-bright);color:var(--night);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:600;opacity:0;transform:scale(.4);transition:opacity .3s,transform .3s}
+    .dish.is-placed{opacity:.45}
+    .dish.is-placed .d-check{opacity:1;transform:scale(1)}
+
+    .order-zone{max-width:1060px;margin:1.4rem auto 0;padding-inline:var(--pad);display:grid;grid-template-columns:auto auto 1fr;gap:1.1rem 2.2rem;align-items:center}
+    .oz-block .oz-lb{font-size:.68rem;letter-spacing:.24em;color:rgba(246,240,228,.5);margin-bottom:.55rem;transition:color .6s}
+    .game-sec.is-dawn .oz-block .oz-lb{color:rgba(43,37,28,.55)}
+    .stepper{display:inline-flex;align-items:center;border:1px solid var(--line-d);border-radius:99px;overflow:hidden;transition:border-color .6s}
+    .game-sec.is-dawn .stepper{border-color:var(--line-l)}
+    .stepper button{width:44px;height:44px;border:0;background:none;color:inherit;font-size:1.25rem;cursor:pointer;transition:background .25s}
+    .stepper button:hover{background:rgba(185,143,78,.18)}
+    .stepper output{min-width:3.6em;text-align:center;font-family:var(--serif);font-weight:700;font-size:1.05rem}
+    .day-chips{display:flex;flex-wrap:wrap;gap:.55rem}
+    .day-chips button{border:1px solid var(--line-d);background:none;color:inherit;border-radius:99px;padding:.5rem 1.05rem;font-size:.8rem;cursor:pointer;font-family:var(--sans);font-weight:300;letter-spacing:.04em;transition:background .25s,border-color .25s,color .25s}
+    .game-sec.is-dawn .day-chips button{border-color:var(--line-l);color:var(--ink)}
+    .day-chips button:hover{border-color:var(--brass-bright)}
+    .day-chips button.on{background:var(--brass);border-color:var(--brass);color:var(--night);font-weight:400}
+    .send-zone{justify-self:end;text-align:end}
+    .send-btn{display:inline-flex;align-items:center;gap:.7rem;white-space:nowrap;background:var(--brass);color:var(--night);border-radius:99px 99px 16px 16px;padding:1.05rem 2.3rem;font-size:.98rem;font-weight:400;letter-spacing:.02em;transition:background .3s,box-shadow .3s,opacity .3s,transform .3s}
+    .send-zone{min-width:max-content}
+    .send-btn svg{width:18px;height:18px}
+    .send-btn:hover{background:var(--brass-bright);box-shadow:0 14px 36px rgba(185,143,78,.4);transform:translateY(-2px)}
+    .send-btn[aria-disabled="true"]{opacity:.38;pointer-events:none}
+    .send-hint{font-size:.72rem;color:rgba(246,240,228,.5);margin-top:.55rem;transition:color .6s}
+    .game-sec.is-dawn .send-hint{color:rgba(43,37,28,.55)}
+    .reset-link{background:none;border:0;color:inherit;font-size:.74rem;letter-spacing:.1em;cursor:pointer;border-bottom:1px solid var(--line-d);padding-bottom:1px;opacity:.6;transition:opacity .25s}
+    .reset-link:hover{opacity:1}
+    @media (max-width:880px){
+      .order-zone{grid-template-columns:1fr 1fr}
+      .send-zone{grid-column:1/-1;justify-self:stretch;text-align:center;margin-top:.4rem}
+      .send-btn{width:100%;justify-content:center}
+      .token .t-lb{display:none}
+    }
+
+    /* swifts at dawn */
+    .swift{position:absolute;z-index:4;top:18%;inset-inline-start:-60px;width:34px;height:14px;opacity:0;pointer-events:none;color:#3c332a}
+    .swift svg{width:100%;height:100%}
+
+    /* ---------- reserve / info ---------- */
+    .info-sec{background:var(--plaster);color:var(--ink);padding:clamp(4rem,9vh,6.5rem) 0 clamp(3rem,7vh,5rem)}
+    .info-head{display:flex;align-items:center;gap:1.2rem;margin-bottom:2.4rem}
+    .info-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(1.7rem,4.2vw,2.9rem)}
+    .info-head::after{content:"";flex:1;height:1px;background:var(--line-l)}
+    .info-grid{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line-l)}
+    .info-cell{padding:clamp(1.4rem,2.6vw,2.2rem) clamp(.9rem,1.8vw,1.8rem);border-inline-start:1px solid var(--line-l)}
+    .info-cell:first-child{border-inline-start:0}
+    .info-cell h4{font-size:.68rem;letter-spacing:.3em;color:var(--blue);font-weight:500;margin-bottom:.7rem}
+    .info-cell p{font-family:var(--serif);font-weight:500;font-size:1rem}
+    .info-cell .sm{display:block;font-family:var(--sans);font-weight:300;color:var(--faint);font-size:.77rem;margin-top:.3rem}
+    .contact-row{display:flex;flex-wrap:wrap;gap:1rem 2.4rem;margin-top:2rem;font-size:.9rem;color:var(--soft)}
+    .contact-row a{border-bottom:1px solid var(--line-l);padding-bottom:2px;transition:color .25s,border-color .25s}
+    .contact-row a:hover{color:var(--blue);border-color:var(--blue)}
+    @media (max-width:880px){
+      .info-grid{grid-template-columns:1fr 1fr}
+      .info-cell:nth-child(odd){border-inline-start:0}
+      .info-cell:nth-child(n+3){border-top:1px solid var(--line-l)}
+    }
+
+    /* ---------- footer ---------- */
+    .site-foot{background:var(--plaster);color:var(--faint);padding:0 0 2.2rem;font-size:.78rem}
+    .foot-line{display:flex;flex-wrap:wrap;gap:.8rem 2.4rem;justify-content:space-between;align-items:center;border-top:1px solid var(--line-l);padding-top:1.6rem}
+    .foot-line img{width:84px;opacity:.9}
+    .site-foot a:hover{color:var(--blue)}
+
+    [data-reveal]{opacity:0;transform:translateY(30px)}
+    .no-motion [data-reveal]{opacity:1!important;transform:none!important}
+    @media (prefers-reduced-motion:reduce){
+      .scroll-cue i::after,.clock-chip .dot{animation:none}
+      .token,.board>img,.board .tint,.board .glow{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#table-game">דלג אל שולחן המחר</a>
+
+  <div class="preloader" data-preloader>
+    <div class="pre-sign" data-pre-sign><img src="img/logo.webp" alt="" width="210" height="105"></div>
+    <div class="pre-word" data-pre-word>שולחן המחר</div>
+    <svg class="pre-curve" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+      <path data-curve d="M0 0 H100 V11 Q50 11 0 11 Z" fill="#0a131f"/>
+    </svg>
+  </div>
+
+  <header class="site-head" data-head>
+    <a class="brand" href="#top" aria-label="לה בופה — לראש העמוד">
+      <span class="b-logo"><img src="img/logo.webp" alt="" width="40" height="20"></span>
+      <span class="b-txt"><b>לה בופה</b><span class="ltr">THE WAY INN · SAFED</span></span>
+    </a>
+    <span class="clock-chip" data-clock-chip><span class="dot"></span><span data-clock-text>עכשיו בצפת</span></span>
+    <div class="head-actions">
+      <a class="head-skip" href="#table-game">דלגו לשולחן ←</a>
+      <a class="head-wa" data-wa-link href="https://wa.me/972526881116" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.16 19.6L3 29l6.6-1.74A13 13 0 1 0 16 3Zm0 23.74a10.7 10.7 0 0 1-5.46-1.5l-.39-.23-3.92 1.03 1.05-3.83-.25-.4A10.74 10.74 0 1 1 16 26.74Z"/></svg>
+        וואטסאפ
+      </a>
+    </div>
+  </header>
+
+  <p class="nojs-note">להזמנת ארוחת בוקר: <a href="https://wa.me/972526881116">WhatsApp +972 52-688-1116</a> · <a href="tel:+97273-7750045">073-7750045</a> · <a href="https://wattsonworks.github.io/labuffet/">האתר המלא ↗</a></p>
+
+  <main id="top">
+
+    <!-- ============ THE NIGHT WALK ============ -->
+    <section class="city-sec" id="city" aria-label="הליכת לילה בעיר העתיקה">
+      <div class="city-stage">
+        <div class="sky sky-day" data-sky-day></div>
+        <div class="sky sky-dusk" data-sky-dusk></div>
+        <div class="sky sky-night" data-sky-night></div>
+        <canvas id="cityCanvas" aria-hidden="true"></canvas>
+        <div class="city-fallback" data-city-fallback></div>
+        <div class="city-thru" data-thru aria-hidden="true"></div>
+
+        <div class="city-intro" data-intro>
+          <div class="intro-sign" data-reveal><img src="img/logo.webp" alt="The Way Inn" width="168" height="84"></div>
+          <h1 data-reveal>לה בופה<em>שולחן המחר</em></h1>
+          <p class="now-line" data-reveal><b data-now-time>—:—</b> עכשיו בצפת · <span data-now-state>הבצק של מחר כבר תופח</span></p>
+          <p class="go-line" data-reveal>ארוחת הבוקר מוגשת מחר ב־08:00. בואו נלך.</p>
+        </div>
+        <div class="scroll-cue" data-cue>לגלול<i></i></div>
+
+        <div class="city-cap cap-a" data-cap-a>
+          <h3>העיר העתיקה מובילה אתכם.</h3>
+          <p>סמטה אחר סמטה, פנס אחר פנס — אל שער כחול אחד עם שלט קטן.</p>
+        </div>
+        <div class="city-cap cap-b" data-cap-b>
+          <b>הגעתם אל The Way Inn.</b>
+          מעבר לשער, בחצר — השולחן של מחר מחכה. הוא עדיין ריק.
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TOMORROW'S TABLE ============ -->
+    <section class="game-sec" id="table-game" data-game aria-label="ערכו את שולחן המחר">
+      <div class="game-sky" aria-hidden="true">
+        <div class="g-night"></div>
+        <div class="g-dawn"></div>
+      </div>
+      <div class="game-stars" aria-hidden="true"></div>
+      <div class="swift" data-swift aria-hidden="true"><svg viewBox="0 0 34 14" fill="currentColor"><path d="M17 7 C12 2 5 0 0 3 C6 4 10 6 13 9 C15 11 19 11 21 9 C24 6 28 4 34 3 C29 0 22 2 17 7 Z"/></svg></div>
+      <div class="swift" data-swift style="top:26%;width:26px" aria-hidden="true"><svg viewBox="0 0 34 14" fill="currentColor"><path d="M17 7 C12 2 5 0 0 3 C6 4 10 6 13 9 C15 11 19 11 21 9 C24 6 28 4 34 3 C29 0 22 2 17 7 Z"/></svg></div>
+
+      <div class="game-inner">
+        <div class="game-head wrap">
+          <p class="caps" data-reveal>החצר של The Way Inn <span class="star">✦</span> צפת</p>
+          <h2 data-game-title data-reveal>השולחן של מחר עדיין ריק. ערכו אותו.</h2>
+          <p class="sub" data-game-sub data-reveal>בחרו מה יחכה לכם על השולחן — כל צלחת שתניחו תקרב את הזריחה.</p>
+          <span class="counter" data-counter data-reveal>עוד 8 צלחות עד הזריחה</span>
+        </div>
+
+        <div class="board-wrap" data-reveal>
+          <div class="board" data-board>
+            <img src="img/buffet-table.jpg" alt="שולחן הבוקר של לה בופה — חדר האבן, הדלת הכחולה והבופה הערוך" width="1019" height="680">
+            <div class="tint" aria-hidden="true"></div>
+            <div class="glow" aria-hidden="true"></div>
+            <!-- tokens are injected here -->
+          </div>
+          <div class="board-cap">
+            <span>השולחן שלכם · מחר בבוקר</span>
+            <span data-board-hint>( לחצו על צלחת שהונחה כדי להחזיר אותה )</span>
+          </div>
+        </div>
+
+        <div class="tray-zone" data-reveal>
+          <p class="tray-label">המטבח של רוני וג׳נין · בחרו צלחות</p>
+          <div class="tray" data-tray role="group" aria-label="צלחות לבחירה"></div>
+        </div>
+
+        <div class="order-zone" data-reveal>
+          <div class="oz-block">
+            <p class="oz-lb">סועדים</p>
+            <span class="stepper">
+              <button type="button" data-step="-1" aria-label="פחות סועדים">−</button>
+              <output data-diners aria-live="polite">2</output>
+              <button type="button" data-step="1" aria-label="יותר סועדים">+</button>
+            </span>
+          </div>
+          <div class="oz-block">
+            <p class="oz-lb">מתי</p>
+            <div class="day-chips" data-days role="group" aria-label="בחירת יום"></div>
+          </div>
+          <div class="send-zone">
+            <a class="send-btn" data-send href="#" target="_blank" rel="noopener" aria-disabled="true">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.16 19.6L3 29l6.6-1.74A13 13 0 1 0 16 3Zm0 23.74a10.7 10.7 0 0 1-5.46-1.5l-.39-.23-3.92 1.03 1.05-3.83-.25-.4A10.74 10.74 0 1 1 16 26.74Zm6-7.83c-.32-.16-1.92-.95-2.22-1.06s-.51-.16-.73.16-.84 1.06-1.03 1.28-.38.24-.7.08a8.8 8.8 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.24c-.19-.32 0-.5.14-.66.15-.15.32-.38.48-.57s.21-.32.32-.54.05-.4-.03-.57-.73-1.74-1-2.39-.53-.55-.73-.56h-.62a1.2 1.2 0 0 0-.87.4 3.62 3.62 0 0 0-1.14 2.7 6.27 6.27 0 0 0 1.33 3.36 14.4 14.4 0 0 0 5.55 4.9c.78.33 1.39.53 1.86.68a4.5 4.5 0 0 0 2.05.13 3.36 3.36 0 0 0 2.2-1.55 2.74 2.74 0 0 0 .19-1.55c-.08-.13-.29-.21-.61-.37Z"/></svg>
+              <span data-send-text>שלחו את השולחן למטבח</span>
+            </a>
+            <p class="send-hint"><span data-send-hint>בחרו לפחות צלחת אחת — והשולחן יישלח בוואטסאפ לקבלה</span> · <button class="reset-link" type="button" data-reset>נקו את השולחן</button></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INFO ============ -->
+    <section class="info-sec" id="info">
+      <div class="wrap">
+        <div class="info-head" data-reveal>
+          <h2>הפרטים הקטנים</h2>
+        </div>
+        <div class="info-grid" data-reveal>
+          <div class="info-cell"><h4>שעות</h4><p><span class="ltr">08:00 – 10:30</span><span class="sm">מדי בוקר · הימים המדויקים לאישור בקבלה</span></p></div>
+          <div class="info-cell"><h4>כתובת</h4><p>סמטת י״ז 23, צפת<span class="sm">בתוך The Way Inn, רובע האמנים</span></p></div>
+          <div class="info-cell"><h4>למי</h4><p>לאורחי המלון<span class="sm">סועדים מבחוץ? לבירור בקבלה</span></p></div>
+          <div class="info-cell"><h4>כשרות / מחיר</h4><p>חלבי · צמחוני<span class="sm">ההזמנה דרך השולחן היא בקשה — הקבלה מאשרת</span></p></div>
+        </div>
+        <div class="contact-row" data-reveal>
+          <a href="tel:+97273-7750045" class="ltr nw">073-7750045</a>
+          <a href="https://wa.me/972526881116" target="_blank" rel="noopener">WhatsApp <span class="ltr nw">+972 52-688-1116</span></a>
+          <a href="mailto:info@thewayinn.co.il">info@thewayinn.co.il</a>
+          <a href="https://thewayinn.co.il/" target="_blank" rel="noopener">להזמין חדר ב-The Way Inn ↗</a>
+          <a href="https://wattsonworks.github.io/labuffet/" target="_blank" rel="noopener">האתר המלא של לה בופה ↗</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=32.965528%2C35.494152" target="_blank" rel="noopener">Google Maps ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-line">
+      <img src="img/logo.webp" alt="The Way Inn" width="84" height="42">
+      <span>© <span data-year>2026</span> לה בופה · The Way Inn, צפת</span>
+      <span>אבי מור · עוסק מורשה · 303092126</span>
+      <span class="ltr">Tomorrow's Table — an interactive concept</span>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script>
+  (function(){
+    "use strict";
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var hasGSAP = typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
+    if (reduced || !hasGSAP) document.documentElement.classList.add("no-motion");
+    if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
+    var motion = hasGSAP && !reduced;
+
+    /* ================= SAFED SOLAR TIME ================= */
+    var SAFED = { lat: 32.9655 * Math.PI / 180 };
+    function safedNow(){
+      var parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Jerusalem",
+        hour: "2-digit", minute: "2-digit",
+        day: "2-digit", month: "2-digit", year: "numeric", weekday: "short", hour12: false
+      }).formatToParts(new Date());
+      var get = function(t){ var p = parts.find(function(x){ return x.type === t; }); return p ? p.value : ""; };
+      var h = parseInt(get("hour"), 10), m = parseInt(get("minute"), 10);
+      var day = parseInt(get("day"), 10), mon = parseInt(get("month"), 10), yr = parseInt(get("year"), 10);
+      var N = Math.floor((Date.UTC(yr, mon - 1, day) - Date.UTC(yr, 0, 1)) / 864e5) + 1;
+      var decl = 23.45 * Math.PI / 180 * Math.sin(2 * Math.PI * (284 + N) / 365);
+      var hourAngle = (h + m / 60 - 12) * 15 * Math.PI / 180;
+      var elev = Math.asin(Math.sin(SAFED.lat) * Math.sin(decl) + Math.cos(SAFED.lat) * Math.cos(decl) * Math.cos(hourAngle)) * 180 / Math.PI;
+      return { h: h, m: m, elev: elev, hhmm: (h < 10 ? "0" + h : h) + ":" + (m < 10 ? "0" + m : m) };
+    }
+    function startDarkness(elev){
+      if (elev > 15) return 0;
+      if (elev > 0)  return (15 - elev) / 15 * 0.45;
+      if (elev > -10) return 0.45 + (-elev) / 10 * 0.35;
+      return 0.85;
+    }
+    function stateLine(elev, h){
+      if (elev > 15) return "השמש עוד גבוהה מעל ההרים · הבצק של מחר עוד ישן";
+      if (elev > 0)  return "השמש נמוכה מעל הגליל · במטבח חושבים על מחר";
+      if (h < 4 || h >= 21) return "לילה בצפת · הבצק של מחר תופח בשקט";
+      if (h < 8) return "עוד מעט בוקר · התנור כבר מתחמם";
+      return "השמש שקעה · הבצק של מחר כבר תופח";
+    }
+    var now = safedNow();
+    var startD = startDarkness(now.elev);
+    document.querySelector("[data-now-time]").textContent = now.hhmm;
+    document.querySelector("[data-now-state]").textContent = stateLine(now.elev, now.h);
+    function tickClock(){
+      var n = safedNow();
+      document.querySelector("[data-clock-text]").textContent = "עכשיו בצפת · " + n.hhmm;
+      document.querySelector("[data-now-time]").textContent = n.hhmm;
+    }
+    tickClock();
+    setInterval(tickClock, 30000);
+
+    /* ================= SMOOTH SCROLL ================= */
+    var lenis = null, preloaderDone = false;
+    if (motion && typeof Lenis !== "undefined") {
+      lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.95 });
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+      lenis.stop();
+      window.__lenis = lenis;
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener("click", function(e){
+        var target = document.querySelector(a.getAttribute("href"));
+        if (!target) return;
+        e.preventDefault();
+        if (lenis) lenis.scrollTo(target, { offset: -16, duration: 1.4 });
+        else target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+        target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+      });
+    });
+
+    /* ================= PRELOADER ================= */
+    var pre = document.querySelector("[data-preloader]");
+    var done = false;
+    function finish(){
+      if (done) return;
+      done = true;
+      if (!motion) { pre.style.display = "none"; preloaderDone = true; return; }
+      gsap.timeline()
+        .to("[data-curve]", { attr: { d: "M0 0 H100 V2 Q50 12 0 2 Z" }, duration: 0.45, ease: "power2.in", delay: 0.15 }, 0)
+        .to(pre, { yPercent: -112, duration: 1.05, ease: "power4.inOut" }, 0.15)
+        .to("[data-curve]", { attr: { d: "M0 0 H100 V11 Q50 11 0 11 Z" }, duration: 0.4, ease: "power2.out" }, "-=0.35")
+        .add(introReveal(), "-=0.8")
+        .add(function(){ pre.style.display = "none"; preloaderDone = true; if (lenis) lenis.start(); });
+    }
+    function introReveal(){
+      return gsap.timeline()
+        .to(".city-intro [data-reveal], .scroll-cue", { opacity: 1, y: 0, duration: 1, ease: "power3.out", stagger: 0.12 });
+    }
+    if (motion) {
+      gsap.set(".city-intro [data-reveal]", { opacity: 0, y: 26 });
+      gsap.set(".scroll-cue", { opacity: 0 });
+      gsap.timeline()
+        .to("[data-pre-sign]", { clipPath: "circle(75% at 50% 42%)", duration: 1.1, ease: "power3.inOut", delay: 0.1 })
+        .to("[data-pre-word]", { opacity: 1, duration: 0.7, ease: "power2.out" }, "-=0.4");
+    } else {
+      document.querySelector("[data-pre-sign]").style.clipPath = "none";
+      document.querySelector("[data-pre-word]").style.opacity = 1;
+    }
+    window.addEventListener("load", finish);
+    setTimeout(finish, 4500);
+
+    /* ================= 3D NIGHT WALK (lazy) ================= */
+    var cityStarted = false;
+    function cityFallback(){
+      var c = document.getElementById("cityCanvas");
+      if (c) c.style.display = "none";
+      document.querySelector("[data-city-fallback]").style.display = "block";
+      ["[data-cap-a]", "[data-cap-b]"].forEach(function(s){
+        var el = document.querySelector(s);
+        el.style.opacity = 1; el.style.transform = "none";
+      });
+    }
+    function loadCity(){
+      if (cityStarted) return;
+      cityStarted = true;
+      var s = document.createElement("script");
+      s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+      s.onload = initCity;
+      s.onerror = cityFallback;
+      document.body.appendChild(s);
+    }
+    new IntersectionObserver(function(en, obs){
+      if (en[0].isIntersecting) { loadCity(); obs.disconnect(); }
+    }, { rootMargin: "60% 0px" }).observe(document.querySelector(".city-sec"));
+    window.addEventListener("wheel", loadCity, { once: true, passive: true });
+    window.addEventListener("touchstart", loadCity, { once: true, passive: true });
+    window.addEventListener("load", function(){ setTimeout(loadCity, 1200); });
+
+    function mulberry32(a){
+      return function(){
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        var t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+
+    var skySet = {
+      day: function(v){ document.querySelector("[data-sky-day]").style.opacity = v; },
+      dusk: function(v){ document.querySelector("[data-sky-dusk]").style.opacity = v; },
+      night: function(v){ document.querySelector("[data-sky-night]").style.opacity = v; }
+    };
+    function gradeSky(d){
+      if (d < 0.5) { var t = d / 0.5; skySet.day(1 - t); skySet.dusk(t); skySet.night(0); }
+      else { var t2 = (d - 0.5) / 0.5; skySet.day(0); skySet.dusk(1 - t2); skySet.night(t2); }
+    }
+    gradeSky(startD);
+
+    function initCity(){
+      if (typeof THREE === "undefined") { cityFallback(); return; }
+      try {
+        var canvas = document.getElementById("cityCanvas");
+        var rnd = mulberry32(20260611);
+        var lowEnd = Math.min(screen.width, screen.height) < 760 || (navigator.hardwareConcurrency || 8) <= 4;
+
+        var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowEnd ? 1.25 : 1.5));
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.12;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        var scene = new THREE.Scene();
+        scene.fog = new THREE.Fog(0xf6e3c0, 18, 95);
+        var camera = new THREE.PerspectiveCamera(54, 1, 0.1, 200);
+
+        var hemi = new THREE.HemisphereLight(0xbdd7e8, 0xd9bf9a, 0.85);
+        scene.add(hemi);
+        var sun = new THREE.DirectionalLight(0xffe2b0, 1.7);
+        sun.position.set(16, 22, 10);
+        sun.castShadow = true;
+        sun.shadow.mapSize.set(lowEnd ? 1024 : 2048, lowEnd ? 1024 : 2048);
+        sun.shadow.camera.left = -40; sun.shadow.camera.right = 40;
+        sun.shadow.camera.top = 45; sun.shadow.camera.bottom = -25;
+        sun.shadow.camera.far = 120;
+        sun.shadow.bias = -0.0008;
+        var sunTarget = new THREE.Object3D();
+        sunTarget.position.set(0, 0, -28);
+        scene.add(sunTarget);
+        sun.target = sunTarget;
+        scene.add(sun);
+
+        /* palette keys: day / dusk / night */
+        var K = {
+          sunCol:  [new THREE.Color(0xffe2b0), new THREE.Color(0xff8e4f), new THREE.Color(0x9db8d9)],
+          sunInt:  [1.7, 0.85, 0.22],
+          sunY:    [22, 11, 16],
+          hemiCol: [new THREE.Color(0xbdd7e8), new THREE.Color(0x9d8fa8), new THREE.Color(0x2e3f58)],
+          hemiInt: [0.85, 0.5, 0.32],
+          fogCol:  [new THREE.Color(0xf6e3c0), new THREE.Color(0xe5ad85), new THREE.Color(0x16243a)],
+          fogFar:  [95, 70, 52],
+          ridge:   [new THREE.Color(0xc6ab94), new THREE.Color(0x6e5a66), new THREE.Color(0x1c2a3e)],
+          lamp:    [new THREE.Color(0x9a7440), new THREE.Color(0xffc46b), new THREE.Color(0xffc46b)]
+        };
+        function k3(arr, d){
+          if (typeof arr[0] === "number") {
+            return d < 0.5 ? arr[0] + (arr[1] - arr[0]) * (d / 0.5) : arr[1] + (arr[2] - arr[1]) * ((d - 0.5) / 0.5);
+          }
+          var c = new THREE.Color();
+          if (d < 0.5) c.copy(arr[0]).lerp(arr[1], d / 0.5);
+          else c.copy(arr[1]).lerp(arr[2], (d - 0.5) / 0.5);
+          return c;
+        }
+
+        var M = {
+          plaster: [new THREE.MeshStandardMaterial({ color: 0xeadfc8, roughness: .95 }),
+                    new THREE.MeshStandardMaterial({ color: 0xe2d3b6, roughness: .95 }),
+                    new THREE.MeshStandardMaterial({ color: 0xd9c8a8, roughness: .95 }),
+                    new THREE.MeshStandardMaterial({ color: 0xcfc0a4, roughness: .95 })],
+          blue:    new THREE.MeshStandardMaterial({ color: 0x3f7396, roughness: .6 }),
+          blueDeep:new THREE.MeshStandardMaterial({ color: 0x2f5d7c, roughness: .6 }),
+          dome:    new THREE.MeshStandardMaterial({ color: 0xf0e8d6, roughness: .85 }),
+          green:   new THREE.MeshStandardMaterial({ color: 0x46603f, roughness: .95 }),
+          trunk:   new THREE.MeshStandardMaterial({ color: 0x6e5236, roughness: .95 }),
+          ground:  new THREE.MeshStandardMaterial({ color: 0xd9c5a0, roughness: 1 }),
+          stone:   new THREE.MeshStandardMaterial({ color: 0xc9b896, roughness: 1 }),
+          lamp:    new THREE.MeshBasicMaterial({ color: 0x9a7440, toneMapped: false })
+        };
+        var GEO = {
+          box: new THREE.BoxGeometry(1, 1, 1),
+          plane: new THREE.PlaneGeometry(1, 1),
+          circle: new THREE.CircleGeometry(0.5, 14, 0, Math.PI),
+          dome: new THREE.SphereGeometry(1, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2),
+          cone: new THREE.ConeGeometry(1, 1, 8),
+          cyl: new THREE.CylinderGeometry(1, 1, 1, 8),
+          bulb: new THREE.SphereGeometry(0.09, 8, 8)
+        };
+        var SLOPE = 0.12;
+        function elev(z){ return -z * SLOPE; }
+
+        var ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 120), M.ground);
+        ground.rotation.x = -Math.PI / 2 + Math.atan(SLOPE);
+        ground.position.set(0, elev(-28) - 0.05, -28);
+        ground.receiveShadow = true;
+        scene.add(ground);
+
+        function house(x, z, big){
+          var g = new THREE.Group();
+          var w = (big ? 4.2 : 2.8) + rnd() * 1.6;
+          var h = (big ? 3.6 : 2.4) + rnd() * 1.8;
+          var d = 3 + rnd() * 2;
+          var mat = M.plaster[(rnd() * M.plaster.length) | 0];
+          var body = new THREE.Mesh(GEO.box, mat);
+          body.scale.set(w, h, d);
+          body.position.y = h / 2;
+          body.castShadow = true; body.receiveShadow = true;
+          g.add(body);
+          var side = x < 0 ? 1 : -1;
+          var doorMat = rnd() < .7 ? M.blue : M.blueDeep;
+          var slab = new THREE.Mesh(GEO.plane, doorMat);
+          slab.scale.set(0.62, 1.15, 1);
+          slab.position.set(side * (w / 2 + 0.01), 0.575, (rnd() - 0.5) * d * 0.4);
+          slab.rotation.y = side * Math.PI / 2;
+          g.add(slab);
+          var archD = new THREE.Mesh(GEO.circle, doorMat);
+          archD.scale.set(0.62, 0.62, 1);
+          archD.position.set(slab.position.x, 1.15, slab.position.z);
+          archD.rotation.y = side * Math.PI / 2;
+          g.add(archD);
+          var wins = 1 + (rnd() * 3 | 0);
+          for (var i = 0; i < wins; i++) {
+            var win = new THREE.Mesh(GEO.plane, rnd() < .6 ? M.blue : M.blueDeep);
+            win.scale.set(0.42, 0.6, 1);
+            win.position.set(side * (w / 2 + 0.01), h * 0.55 + rnd() * h * 0.3, (rnd() - 0.5) * d * 0.7);
+            win.rotation.y = side * Math.PI / 2;
+            g.add(win);
+          }
+          var r = rnd();
+          if (r < 0.3) {
+            var dome = new THREE.Mesh(GEO.dome, M.dome);
+            var dr = Math.min(w, d) * 0.32;
+            dome.scale.set(dr, dr, dr);
+            dome.position.y = h;
+            dome.castShadow = true;
+            g.add(dome);
+          } else if (r < 0.55) {
+            var w2 = w * 0.6, h2 = 1.4 + rnd(), d2 = d * 0.65;
+            var top = new THREE.Mesh(GEO.box, M.plaster[(rnd() * M.plaster.length) | 0]);
+            top.scale.set(w2, h2, d2);
+            top.position.set((rnd() - 0.5) * (w - w2) * 0.5, h + h2 / 2, 0);
+            top.castShadow = true;
+            g.add(top);
+          }
+          g.position.set(x, elev(z), z);
+          g.rotation.y = (rnd() - 0.5) * 0.14;
+          scene.add(g);
+        }
+        function cypress(x, z){
+          var g = new THREE.Group();
+          var t = new THREE.Mesh(GEO.cyl, M.trunk);
+          t.scale.set(0.075, 0.5, 0.075); t.position.y = 0.25;
+          var c1 = new THREE.Mesh(GEO.cone, M.green);
+          c1.scale.set(0.42, 1.7, 0.42); c1.position.y = 1.3; c1.castShadow = true;
+          var c2 = new THREE.Mesh(GEO.cone, M.green);
+          c2.scale.set(0.3, 1.2, 0.3); c2.position.y = 2.1; c2.castShadow = true;
+          g.add(t); g.add(c1); g.add(c2);
+          g.position.set(x, elev(z), z);
+          scene.add(g);
+        }
+        var lampBulbs = [];
+        function lamp(x, z){
+          var g = new THREE.Group();
+          var pole = new THREE.Mesh(GEO.cyl, M.stone);
+          pole.scale.set(0.03, 2.1, 0.03); pole.position.y = 1.05;
+          var bulb = new THREE.Mesh(GEO.bulb, M.lamp);
+          bulb.position.y = 2.15;
+          g.add(pole); g.add(bulb);
+          g.position.set(x, elev(z), z);
+          scene.add(g);
+          lampBulbs.push(bulb);
+        }
+
+        var z;
+        for (z = 2; z > -52; z -= 4.4) {
+          var bend = Math.sin(z * 0.13) * 1.1;
+          house(bend - (3.4 + rnd() * 2.4), z - rnd() * 2, rnd() < .35);
+          house(bend + (3.4 + rnd() * 2.4), z - 2 - rnd() * 2, rnd() < .35);
+          if (rnd() < .5) cypress(bend + (rnd() < .5 ? -1 : 1) * (5.4 + rnd() * 3), z - rnd() * 3);
+          if (rnd() < .55) lamp(bend + (rnd() < .5 ? -1.7 : 1.7), z - 1);
+        }
+        for (var bi = 0; bi < 26; bi++) house((rnd() - 0.5) * 44, -54 - rnd() * 22, true);
+
+        var ridgeMat = new THREE.MeshBasicMaterial({ color: 0xc6ab94 });
+        [[-30, -88, 14, 46], [8, -92, 18, 60], [34, -86, 12, 40]].forEach(function(r){
+          var hill = new THREE.Mesh(GEO.cone, ridgeMat);
+          hill.scale.set(r[3], r[2], r[3] * 0.5);
+          hill.position.set(r[0], elev(r[1]) + r[2] / 2 - 2, r[1]);
+          scene.add(hill);
+        });
+
+        /* stars + moon (night) */
+        var SN = lowEnd ? 220 : 420;
+        var spos = new Float32Array(SN * 3);
+        for (var si = 0; si < SN; si++) {
+          spos[si * 3] = (rnd() - 0.5) * 160;
+          spos[si * 3 + 1] = 14 + rnd() * 50;
+          spos[si * 3 + 2] = -30 - rnd() * 80;
+        }
+        var starGeo = new THREE.BufferGeometry();
+        starGeo.setAttribute("position", new THREE.BufferAttribute(spos, 3));
+        var starMat = new THREE.PointsMaterial({ color: 0xeef3ff, size: 0.32, sizeAttenuation: true, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, fog: false });
+        scene.add(new THREE.Points(starGeo, starMat));
+        var moonTex = (function(){
+          var c = document.createElement("canvas"); c.width = c.height = 64;
+          var g = c.getContext("2d");
+          var rg = g.createRadialGradient(32, 32, 4, 32, 32, 30);
+          rg.addColorStop(0, "rgba(245,240,225,1)");
+          rg.addColorStop(0.5, "rgba(245,240,225,.85)");
+          rg.addColorStop(1, "rgba(245,240,225,0)");
+          g.fillStyle = rg; g.fillRect(0, 0, 64, 64);
+          return new THREE.CanvasTexture(c);
+        })();
+        var moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: moonTex, transparent: true, opacity: 0, depthWrite: false, fog: false, toneMapped: false }));
+        moon.scale.set(7, 7, 1);
+        moon.position.set(-26, 34, -80);
+        scene.add(moon);
+
+        /* dust motes */
+        var N = lowEnd ? 160 : 340;
+        var moteTex = (function(){
+          var c = document.createElement("canvas"); c.width = c.height = 64;
+          var g = c.getContext("2d");
+          var rg = g.createRadialGradient(32, 32, 0, 32, 32, 30);
+          rg.addColorStop(0, "rgba(255,228,185,1)");
+          rg.addColorStop(1, "rgba(255,228,185,0)");
+          g.fillStyle = rg; g.fillRect(0, 0, 64, 64);
+          return new THREE.CanvasTexture(c);
+        })();
+        var mpos = new Float32Array(N * 3), mseed = new Float32Array(N);
+        for (var mi = 0; mi < N; mi++) {
+          var mz = -2 - rnd() * 46;
+          mpos[mi * 3] = Math.sin(mz * 0.13) * 1.1 + (rnd() - 0.5) * 5;
+          mpos[mi * 3 + 1] = elev(mz) + 0.4 + rnd() * 2.6;
+          mpos[mi * 3 + 2] = mz;
+          mseed[mi] = rnd() * Math.PI * 2;
+        }
+        var moteGeo = new THREE.BufferGeometry();
+        moteGeo.setAttribute("position", new THREE.BufferAttribute(mpos, 3));
+        var motes = new THREE.Points(moteGeo, new THREE.PointsMaterial({
+          map: moteTex, color: 0xffdfae, size: 0.055, sizeAttenuation: true,
+          transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false
+        }));
+        scene.add(motes);
+
+        /* the gate with the REAL logo as its hanging sign */
+        var gate = new THREE.Group();
+        var c1g = new THREE.Mesh(GEO.box, M.stone); c1g.scale.set(0.5, 3.2, 0.5); c1g.position.set(-1.35, 1.6, 0); c1g.castShadow = true;
+        var c2g = new THREE.Mesh(GEO.box, M.stone); c2g.scale.set(0.5, 3.2, 0.5); c2g.position.set(1.35, 1.6, 0); c2g.castShadow = true;
+        var archTop = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.26, 10, 24, Math.PI), M.stone);
+        archTop.position.y = 3.2;
+        var doorGlow = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 3), new THREE.MeshBasicMaterial({ color: 0xffd9a0, transparent: true, opacity: 0.8, toneMapped: false }));
+        doorGlow.position.set(0, 1.5, -0.1);
+        gate.add(c1g); gate.add(c2g); gate.add(archTop); gate.add(doorGlow);
+
+        var signTex = new THREE.TextureLoader().load("img/logo.webp");
+        var sign = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.05),
+          new THREE.MeshBasicMaterial({ map: signTex, transparent: true, toneMapped: false }));
+        var signBoard = new THREE.Mesh(GEO.plane, new THREE.MeshBasicMaterial({ color: 0xf6f0e4, toneMapped: false }));
+        signBoard.scale.set(2.35, 1.25, 1);
+        signBoard.position.set(0, 4.45, 0.02);
+        sign.position.set(0, 4.45, 0.03);
+        var hang1 = new THREE.Mesh(GEO.cyl, M.stone); hang1.scale.set(0.025, 0.6, 0.025); hang1.position.set(-0.8, 5.3, 0.02);
+        var hang2 = new THREE.Mesh(GEO.cyl, M.stone); hang2.scale.set(0.025, 0.6, 0.025); hang2.position.set(0.8, 5.3, 0.02);
+        gate.add(signBoard); gate.add(sign); gate.add(hang1); gate.add(hang2);
+
+        var GZ = -46;
+        gate.position.set(Math.sin(GZ * 0.13) * 1.1, elev(GZ), GZ);
+        scene.add(gate);
+        cypress(gate.position.x - 2.6, GZ + 1.2);
+        cypress(gate.position.x + 2.7, GZ + 0.8);
+        var glow = new THREE.PointLight(0xffc46b, 0.35, 16);
+        glow.position.set(gate.position.x, elev(GZ) + 1.8, GZ + 1.2);
+        scene.add(glow);
+        var signLight = new THREE.PointLight(0xfff1cf, 0, 7);
+        signLight.position.set(gate.position.x, elev(GZ) + 5.2, GZ + 1.6);
+        scene.add(signLight);
+
+        var spillMat = new THREE.MeshBasicMaterial({ color: 0xffd9a0, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+        var shaft = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 3.6), spillMat);
+        shaft.position.set(gate.position.x, elev(GZ) + 1.6, GZ + 0.9);
+        scene.add(shaft);
+        var pool = new THREE.Mesh(new THREE.CircleGeometry(2.2, 24), spillMat.clone());
+        pool.rotation.x = -Math.PI / 2 + Math.atan(SLOPE);
+        pool.position.set(gate.position.x, elev(GZ + 1.5) + 0.02, GZ + 1.5);
+        scene.add(pool);
+
+        /* camera */
+        function alleyPoint(pz, py){
+          return new THREE.Vector3(Math.sin(pz * 0.13) * 1.1, elev(pz) + py, pz);
+        }
+        var path = new THREE.CatmullRomCurve3([
+          alleyPoint(10, 2.2), alleyPoint(-2, 2.4), alleyPoint(-14, 2.6),
+          alleyPoint(-26, 2.8), alleyPoint(-34, 2.9), alleyPoint(-40.5, 1.85)
+        ]);
+        path.getLengths();
+        var progress = { t: reduced ? 0.6 : 0 };
+        var t0 = performance.now();
+        function setCam(tt){
+          var t = Math.min(progress.t, 1);
+          var e = 1 - Math.pow(1 - t, 1.65);
+          var p = path.getPointAt(e);
+          camera.position.copy(p);
+          if (!reduced) {
+            camera.position.x += Math.sin(tt * 0.9) * 0.045;
+            camera.position.y += Math.sin(tt * 1.55 + 1.7) * 0.03;
+          }
+          var ahead = path.getPointAt(Math.min(e + 0.05, 1));
+          var lookY = ahead.y + 0.4 + (1 - t) * 0.6;
+          camera.lookAt(new THREE.Vector3(
+            THREE.MathUtils.lerp(ahead.x, gate.position.x, t * 0.7),
+            THREE.MathUtils.lerp(lookY, elev(GZ) + 2.8, t * 0.8),
+            THREE.MathUtils.lerp(ahead.z, GZ, t * 0.4)
+          ));
+          if (!reduced) camera.rotation.z += Math.sin(tt * 0.55) * 0.0045;
+          camera.fov = 54 - 7 * t;
+          camera.updateProjectionMatrix();
+        }
+        function size(){
+          var w = canvas.clientWidth || window.innerWidth;
+          var h = canvas.clientHeight || window.innerHeight;
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        }
+        size();
+        window.addEventListener("resize", size);
+
+        var inView = true;
+        renderer.setAnimationLoop(function(){
+          if (!inView || document.hidden) return;
+          var tt = (performance.now() - t0) * 0.001;
+          /* darkness scalar: real now + scroll walks deeper into night */
+          var d = Math.min(1, startD + (1 - startD) * Math.min(progress.t * 1.15, 1));
+          sun.color.copy(k3(K.sunCol, d));
+          sun.intensity = k3(K.sunInt, d);
+          sun.position.set(16 - 9 * Math.min(d * 1.6, 1), k3(K.sunY, d), 10);
+          hemi.color.copy(k3(K.hemiCol, d));
+          hemi.intensity = k3(K.hemiInt, d);
+          scene.fog.color.copy(k3(K.fogCol, d));
+          scene.fog.far = k3(K.fogFar, d);
+          ridgeMat.color.copy(k3(K.ridge, d));
+          M.lamp.color.copy(k3(K.lamp, d));
+          starMat.opacity = Math.max(0, (d - 0.62) / 0.38) * 0.9;
+          moon.material.opacity = Math.max(0, (d - 0.58) / 0.42) * 0.9;
+          var nightAmt = Math.max(0, (d - 0.5) / 0.5);
+          glow.intensity = 0.25 + 1.6 * nightAmt + Math.sin(tt * 4) * 0.12 * nightAmt;
+          signLight.intensity = 1.4 * nightAmt;
+          var arrive = (1 - Math.pow(1 - Math.min(progress.t, 1), 1.65));
+          arrive = Math.max(0, (arrive - 0.72) / 0.28);
+          shaft.material.opacity = 0.34 * arrive * (0.4 + 0.6 * nightAmt);
+          pool.material.opacity = 0.42 * arrive * (0.4 + 0.6 * nightAmt);
+          motes.material.opacity = 0.3 + 0.25 * nightAmt;
+          gradeSky(d);
+          if (!reduced) {
+            for (var k = 0; k < N; k++) {
+              mpos[k * 3] += Math.sin(tt * 0.6 + mseed[k]) * 0.0012;
+              mpos[k * 3 + 1] += 0.0011;
+              if (mpos[k * 3 + 1] > elev(mpos[k * 3 + 2]) + 3.2) mpos[k * 3 + 1] = elev(mpos[k * 3 + 2]) + 0.3;
+            }
+            moteGeo.attributes.position.needsUpdate = true;
+          }
+          setCam(tt);
+          renderer.render(scene, camera);
+        });
+
+        if (hasGSAP) {
+          /* one master scrub: camera + every overlay band derives from p (deterministic) */
+          var setIntro = gsap.quickSetter("[data-intro]", "css");
+          var setCue = gsap.quickSetter("[data-cue]", "css");
+          var setCapA = gsap.quickSetter("[data-cap-a]", "css");
+          var setCapB = gsap.quickSetter("[data-cap-b]", "css");
+          var setThru = gsap.quickSetter("[data-thru]", "opacity");
+          function band(p, a, b, c, dd){
+            if (p < a) return 0;
+            if (p < b) return (p - a) / (b - a);
+            if (p < c) return 1;
+            if (p < dd) return 1 - (p - c) / (dd - c);
+            return 0;
+          }
+          function overlays(p){
+            var intro = 1 - Math.min(1, p / 0.12);
+            setIntro({ opacity: intro, y: -p * 60 });
+            setCue({ opacity: intro });
+            var a = band(p, 0.24, 0.32, 0.55, 0.63);
+            setCapA({ opacity: a, y: 24 * (1 - a) });
+            var bvis = band(p, 0.72, 0.8, 2, 3);
+            setCapB({ opacity: bvis, y: 24 * (1 - bvis) });
+            setThru(Math.max(0, (p - 0.88) / 0.12));
+          }
+          ScrollTrigger.create({
+            trigger: ".city-sec", start: "top top", end: "bottom bottom", scrub: 0.8,
+            onUpdate: function(self){
+              if (!reduced) { progress.t = self.progress; overlays(self.progress); }
+            }
+          });
+          ScrollTrigger.create({
+            trigger: ".city-sec", start: "top bottom", end: "bottom top",
+            onToggle: function(self){ inView = self.isActive; }
+          });
+          if (!reduced) {
+            overlays(0);
+          } else {
+            ["[data-cap-a]", "[data-cap-b]"].forEach(function(s){
+              var el = document.querySelector(s);
+              el.style.opacity = 1; el.style.transform = "none";
+            });
+          }
+          ScrollTrigger.refresh();
+        }
+      } catch (err) { cityFallback(); }
+    }
+
+    /* ================= TOMORROW'S TABLE — the game ================= */
+    var PLATES = [
+      { id: "bread",   label: "לחם הבית",        img: "img/homemade-bread-800.webp",   x: 8  },
+      { id: "salad",   label: "סלט ירוק",         img: "img/green-salad.jpg",           x: 20 },
+      { id: "feta",    label: "גבינות הגליל",     img: "img/feta-tomatoes.jpg",         x: 32 },
+      { id: "salatim", label: "סלטים וממרחים",    img: "img/salatim-closeup-800.webp",  x: 44 },
+      { id: "shak",    label: "שקשוקה וביצים",    img: "img/table-for-four-800.webp",   x: 56 },
+      { id: "chef",    label: "חציל בטחינה",      img: "img/eggplant-tahini-800.webp",  x: 68 },
+      { id: "labneh",  label: "לבנה וזיתים",      img: "img/mezze-yogurt-800.webp",     x: 80 },
+      { id: "sweet",   label: "מתוקים וקפה",      img: "img/specialty-loaf-800.webp",   x: 92 }
+    ];
+    var TOKEN_Y = 84;
+    var placed = {};
+    var diners = 2;
+    var dayChoice = null;
+    var gameSec = document.querySelector("[data-game]");
+    var board = document.querySelector("[data-board]");
+    var tray = document.querySelector("[data-tray]");
+    var counter = document.querySelector("[data-counter]");
+    var sendBtn = document.querySelector("[data-send]");
+    var WA_BASE = "https://wa.me/972526881116";
+
+    /* build tray + tokens */
+    PLATES.forEach(function(p){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "dish";
+      b.dataset.plate = p.id;
+      b.setAttribute("aria-pressed", "false");
+      b.innerHTML = '<span class="d-ph"><img src="' + p.img + '" alt="" loading="lazy" decoding="async"></span>' +
+                    '<span class="d-lb">' + p.label + '</span>' +
+                    '<span class="d-check" aria-hidden="true">✓</span>';
+      b.addEventListener("click", function(){ toggle(p.id); });
+      tray.appendChild(b);
+      p.trayEl = b;
+
+      var t = document.createElement("button");
+      t.type = "button";
+      t.className = "token";
+      t.dataset.plate = p.id;
+      t.style.insetInlineStart = p.x + "%";
+      t.style.top = TOKEN_Y + "%";
+      t.setAttribute("aria-label", "הסירו את " + p.label + " מהשולחן");
+      t.innerHTML = '<span class="t-ph"><img src="' + p.img + '" alt="" loading="lazy" decoding="async"></span>' +
+                    '<span class="t-lb">' + p.label + '</span>';
+      t.addEventListener("click", function(){ toggle(p.id); });
+      board.appendChild(t);
+      p.tokenEl = t;
+    });
+
+    /* tiny ceramic clink — synthesized, no files */
+    var actx = null;
+    function clink(up){
+      try {
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === "suspended") actx.resume();
+        var t = actx.currentTime;
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(up ? 1180 : 880, t);
+        o.frequency.exponentialRampToValueAtTime(up ? 1640 : 620, t + 0.09);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.05, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+        o.connect(g); g.connect(actx.destination);
+        o.start(t); o.stop(t + 0.25);
+      } catch (e) {}
+      if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+    }
+
+    function countPlaced(){ return Object.keys(placed).filter(function(k){ return placed[k]; }).length; }
+
+    function toggle(id){
+      var p = PLATES.find(function(x){ return x.id === id; });
+      placed[id] = !placed[id];
+      p.trayEl.classList.toggle("is-placed", placed[id]);
+      p.trayEl.setAttribute("aria-pressed", String(placed[id]));
+      p.tokenEl.classList.toggle("on", placed[id]);
+      clink(placed[id]);
+      update();
+    }
+
+    function update(){
+      var n = countPlaced();
+      var dawn = n / PLATES.length;
+      document.documentElement.style.setProperty("--dawn", dawn);
+      gameSec.classList.toggle("is-dawn", dawn > 0.55);
+      var left = PLATES.length - n;
+      if (n === 0) counter.textContent = "עוד 8 צלחות עד הזריחה";
+      else if (left > 0) counter.textContent = "עוד " + left + " " + (left === 1 ? "צלחת" : "צלחות") + " עד הזריחה";
+      else counter.textContent = "✦ ויהי בוקר ✦";
+      var title = document.querySelector("[data-game-title]");
+      var sub = document.querySelector("[data-game-sub]");
+      if (left === 0) {
+        title.textContent = "ויהי בוקר.";
+        sub.textContent = "זה השולחן שלכם — מחכה לכם מחר ב־08:00. שלחו אותו למטבח.";
+        if (motion) {
+          document.querySelectorAll("[data-swift]").forEach(function(s, i){
+            gsap.fromTo(s, { opacity: 0.85, x: -80 }, { x: window.innerWidth + 120, opacity: 0.85, duration: 7 + i * 2.5, ease: "none", delay: i * 0.9,
+              onComplete: function(){ gsap.set(s, { opacity: 0 }); } });
+          });
+        }
+      } else if (n > 0) {
+        title.textContent = "השולחן מתמלא. האור מתקרב.";
+        sub.textContent = "כל צלחת שתניחו תקרב את הזריחה.";
+      } else {
+        title.textContent = "השולחן של מחר עדיין ריק. ערכו אותו.";
+        sub.textContent = "בחרו מה יחכה לכם על השולחן — כל צלחת שתניחו תקרב את הזריחה.";
+      }
+      refreshSend();
+    }
+
+    /* diners stepper */
+    document.querySelectorAll("[data-step]").forEach(function(b){
+      b.addEventListener("click", function(){
+        diners = Math.max(1, Math.min(8, diners + parseInt(b.dataset.step, 10)));
+        document.querySelector("[data-diners]").textContent = diners;
+        refreshSend();
+      });
+    });
+
+    /* day chips: tomorrow + 3 more days */
+    var daysWrap = document.querySelector("[data-days]");
+    var dayFmt = new Intl.DateTimeFormat("he-IL", { weekday: "long", timeZone: "Asia/Jerusalem" });
+    var dateFmt = new Intl.DateTimeFormat("he-IL", { day: "numeric", month: "numeric", timeZone: "Asia/Jerusalem" });
+    for (var di = 1; di <= 4; di++) {
+      (function(di){
+        var dt = new Date(Date.now() + di * 864e5);
+        var label = (di === 1 ? "מחר · " : di === 2 ? "מחרתיים · " : "") + dayFmt.format(dt) + " " + dateFmt.format(dt);
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.textContent = label;
+        chip.addEventListener("click", function(){
+          dayChoice = label;
+          daysWrap.querySelectorAll("button").forEach(function(c){ c.classList.toggle("on", c === chip); });
+          refreshSend();
+        });
+        daysWrap.appendChild(chip);
+        if (di === 1) chip.click();
+      })(di);
+    }
+
+    function refreshSend(){
+      var n = countPlaced();
+      var ok = n > 0 && dayChoice;
+      sendBtn.setAttribute("aria-disabled", ok ? "false" : "true");
+      var hint = document.querySelector("[data-send-hint]");
+      if (!ok) hint.textContent = "בחרו לפחות צלחת אחת — והשולחן יישלח בוואטסאפ לקבלה";
+      else hint.textContent = n === PLATES.length ? "השולחן מלא — המטבח כבר יידע מה לאפות" : "אפשר לשלוח — או להמשיך למלא את השולחן";
+      var dishes = PLATES.filter(function(p){ return placed[p.id]; }).map(function(p){ return p.label; });
+      var msg = "שלום! ערכתי את שולחן המחר בלה בופה ✦ " + dishes.join(", ") +
+                " ✦ " + (dayChoice || "") + " ✦ " + diners + " סועדים. תודה!";
+      sendBtn.href = WA_BASE + "?text=" + encodeURIComponent(msg);
+    }
+    document.querySelector("[data-reset]").addEventListener("click", function(){
+      PLATES.forEach(function(p){
+        placed[p.id] = false;
+        p.trayEl.classList.remove("is-placed");
+        p.trayEl.setAttribute("aria-pressed", "false");
+        p.tokenEl.classList.remove("on");
+      });
+      update();
+    });
+    update();
+
+    /* ================= generic reveals ================= */
+    if (motion) {
+      document.querySelectorAll("[data-reveal]").forEach(function(el){
+        if (el.closest(".city-intro")) return; /* intro is preloader-driven */
+        gsap.to(el, {
+          opacity: 1, y: 0, duration: 1.15, ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 88%" }
+        });
+      });
+      window.addEventListener("load", function(){ ScrollTrigger.refresh(); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+    } else {
+      document.querySelectorAll("[data-reveal]").forEach(function(el){
+        el.style.opacity = 1; el.style.transform = "none";
+      });
+      document.querySelector("[data-intro]").style.opacity = 1;
+    }
+
+    document.querySelector("[data-year]").textContent = new Date().getFullYear();
+  })();
+  </script>
+</body>
+</html>

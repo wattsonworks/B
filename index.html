@@ -19,11 +19,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="img/buffet-table.jpg">
   <noscript><style>
     .preloader{display:none}
     [data-reveal]{opacity:1!important;transform:none!important}
-    .game-sec,.city-sec{display:none}
+    .game-sec,.city-sec,.skip,.head-skip{display:none}
     .nojs-note{display:block!important}
   </style></noscript>
 
@@ -66,6 +65,8 @@
     img{display:block;max-width:100%;height:auto}
     a{color:inherit;text-decoration:none}
     a:focus-visible,button:focus-visible{outline:2px solid var(--brass-bright);outline-offset:4px;border-radius:3px}
+    .info-sec :focus-visible,.site-foot :focus-visible,.game-sec.is-dawn :focus-visible{outline-color:var(--blue)}
+    .dish,.token,.stepper button,.day-chips button,.send-btn,.reset-link{touch-action:manipulation}
     .wrap{max-width:1400px;margin-inline:auto;padding-inline:var(--pad)}
     .ltr{direction:ltr;unicode-bidi:isolate}
     .nw{white-space:nowrap}
@@ -104,7 +105,7 @@
 
     /* ---------- city ---------- */
     .city-sec{position:relative;height:300vh;background:var(--night)}
-    .city-stage{position:sticky;top:0;height:100svh;overflow:hidden}
+    .city-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
     .sky{position:absolute;inset:0}
     .sky-day{background:linear-gradient(180deg,#bcd7ea 0%,#e8d9b8 55%,#f0dab9 100%)}
     .sky-dusk{background:linear-gradient(180deg,#d9a06e 0%,#c79a7e 45%,#e9cda8 100%);opacity:0}
@@ -141,14 +142,14 @@
     .game-sec{position:relative;padding:clamp(4.5rem,10vh,7rem) 0 clamp(4rem,9vh,6.5rem);overflow:hidden;
       background:linear-gradient(180deg,var(--night) 0%,#16273d 100%)}
     .game-sky{position:absolute;inset:0;pointer-events:none}
-    .game-sky .g-night{position:absolute;inset:0;background:linear-gradient(180deg,#0a1420 0%,#15263c 60%,#22364e 100%);opacity:calc(1 - var(--dawn))}
-    .game-sky .g-dawn{position:absolute;inset:0;background:linear-gradient(180deg,#f4b97f 0%,#eecf9e 45%,#f3ecdf 100%);opacity:var(--dawn)}
-    .game-stars{position:absolute;inset:0;opacity:calc((1 - var(--dawn)) * .9);pointer-events:none;
+    .game-sky .g-night{position:absolute;inset:0;background:linear-gradient(180deg,#0a1420 0%,#15263c 60%,#22364e 100%);opacity:calc(1 - var(--dawn));transition:opacity .9s cubic-bezier(.22,1,.36,1)}
+    .game-sky .g-dawn{position:absolute;inset:0;background:linear-gradient(180deg,#f4b97f 0%,#eecf9e 45%,#f3ecdf 100%);opacity:var(--dawn);transition:opacity .9s cubic-bezier(.22,1,.36,1)}
+    .game-stars{position:absolute;inset:0;opacity:calc((1 - var(--dawn)) * .9);pointer-events:none;transition:opacity .9s cubic-bezier(.22,1,.36,1);
       background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 32% 9%,#fff,transparent),radial-gradient(1.4px 1.4px at 55% 22%,#fff,transparent),radial-gradient(1px 1px at 71% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 88% 25%,#fff,transparent),radial-gradient(1px 1px at 44% 31%,#fff,transparent),radial-gradient(1.1px 1.1px at 64% 35%,#fff,transparent),radial-gradient(.9px .9px at 22% 38%,#fff,transparent)}
     .game-inner{position:relative;z-index:2}
     .game-head{text-align:center;max-width:46em;margin-inline:auto}
     .game-head .caps{color:color-mix(in srgb,var(--ivory) 55%,transparent)}
-    .game-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(2.1rem,5.6vw,4rem);line-height:1.18;margin-top:.9rem;color:color-mix(in srgb,var(--ivory) calc(100% - var(--dawn)*0%),transparent 0%)}
+    .game-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(2.1rem,5.6vw,4rem);line-height:1.18;margin-top:.9rem;color:var(--ivory)}
     .game-head h2,.game-head .sub{transition:color .6s}
     .game-head .sub{margin-top:.7rem;font-size:clamp(.92rem,1.3vw,1.05rem)}
     .game-sec.is-dawn .game-head h2{color:var(--ink)}
@@ -217,13 +218,16 @@
     .reset-link:hover{opacity:1}
     @media (max-width:880px){
       .order-zone{grid-template-columns:1fr 1fr}
-      .send-zone{grid-column:1/-1;justify-self:stretch;text-align:center;margin-top:.4rem}
-      .send-btn{width:100%;justify-content:center}
+      .send-zone{grid-column:1/-1;justify-self:stretch;text-align:center;margin-top:.4rem;min-width:0}
+      .send-btn{width:100%;justify-content:center;white-space:normal}
       .token .t-lb{display:none}
+    }
+    @media (max-width:520px){
+      .order-zone{grid-template-columns:1fr}
     }
 
     /* swifts at dawn */
-    .swift{position:absolute;z-index:4;top:18%;inset-inline-start:-60px;width:34px;height:14px;opacity:0;pointer-events:none;color:#3c332a}
+    .swift{position:absolute;z-index:4;top:18%;left:-60px;width:34px;height:14px;opacity:0;pointer-events:none;color:#3c332a}
     .swift svg{width:100%;height:100%}
 
     /* ---------- reserve / info ---------- */
@@ -236,7 +240,7 @@
     .info-cell:first-child{border-inline-start:0}
     .info-cell h4{font-size:.68rem;letter-spacing:.3em;color:var(--blue);font-weight:500;margin-bottom:.7rem}
     .info-cell p{font-family:var(--serif);font-weight:500;font-size:1rem}
-    .info-cell .sm{display:block;font-family:var(--sans);font-weight:300;color:var(--faint);font-size:.77rem;margin-top:.3rem}
+    .info-cell .sm{display:block;font-family:var(--sans);font-weight:300;color:var(--soft);font-size:.77rem;margin-top:.3rem}
     .contact-row{display:flex;flex-wrap:wrap;gap:1rem 2.4rem;margin-top:2rem;font-size:.9rem;color:var(--soft)}
     .contact-row a{border-bottom:1px solid var(--line-l);padding-bottom:2px;transition:color .25s,border-color .25s}
     .contact-row a:hover{color:var(--blue);border-color:var(--blue)}
@@ -247,7 +251,7 @@
     }
 
     /* ---------- footer ---------- */
-    .site-foot{background:var(--plaster);color:var(--faint);padding:0 0 2.2rem;font-size:.78rem}
+    .site-foot{background:var(--plaster);color:var(--soft);padding:0 0 2.2rem;font-size:.78rem}
     .foot-line{display:flex;flex-wrap:wrap;gap:.8rem 2.4rem;justify-content:space-between;align-items:center;border-top:1px solid var(--line-l);padding-top:1.6rem}
     .foot-line img{width:84px;opacity:.9}
     .site-foot a:hover{color:var(--blue)}
@@ -286,7 +290,7 @@
     </div>
   </header>
 
-  <p class="nojs-note">להזמנת ארוחת בוקר: <a href="https://wa.me/972526881116">WhatsApp +972 52-688-1116</a> · <a href="tel:+97273-7750045">073-7750045</a> · <a href="https://wattsonworks.github.io/labuffet/">האתר המלא ↗</a></p>
+  <div class="nojs-note"><h1 style="font-family:var(--serif);font-weight:900;margin-bottom:.6rem">לה בופה · שולחן המחר</h1>להזמנת ארוחת בוקר: <a href="https://wa.me/972526881116">WhatsApp <span class="ltr nw">+972 52-688-1116</span></a> · <a href="tel:+97273-7750045" class="ltr nw">073-7750045</a> · <a href="https://wattsonworks.github.io/labuffet/">האתר המלא ↗</a></div>
 
   <main id="top">
 
@@ -334,7 +338,7 @@
           <p class="caps" data-reveal>החצר של The Way Inn <span class="star">✦</span> צפת</p>
           <h2 data-game-title data-reveal>השולחן של מחר עדיין ריק. ערכו אותו.</h2>
           <p class="sub" data-game-sub data-reveal>בחרו מה יחכה לכם על השולחן — כל צלחת שתניחו תקרב את הזריחה.</p>
-          <span class="counter" data-counter data-reveal>עוד 8 צלחות עד הזריחה</span>
+          <span class="counter" data-counter data-reveal aria-live="polite">עוד 8 צלחות עד הזריחה</span>
         </div>
 
         <div class="board-wrap" data-reveal>
@@ -360,7 +364,7 @@
             <p class="oz-lb">סועדים</p>
             <span class="stepper">
               <button type="button" data-step="-1" aria-label="פחות סועדים">−</button>
-              <output data-diners aria-live="polite">2</output>
+              <output data-diners aria-live="polite" aria-label="מספר סועדים">2</output>
               <button type="button" data-step="1" aria-label="יותר סועדים">+</button>
             </span>
           </div>
@@ -373,7 +377,7 @@
               <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.16 19.6L3 29l6.6-1.74A13 13 0 1 0 16 3Zm0 23.74a10.7 10.7 0 0 1-5.46-1.5l-.39-.23-3.92 1.03 1.05-3.83-.25-.4A10.74 10.74 0 1 1 16 26.74Zm6-7.83c-.32-.16-1.92-.95-2.22-1.06s-.51-.16-.73.16-.84 1.06-1.03 1.28-.38.24-.7.08a8.8 8.8 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.24c-.19-.32 0-.5.14-.66.15-.15.32-.38.48-.57s.21-.32.32-.54.05-.4-.03-.57-.73-1.74-1-2.39-.53-.55-.73-.56h-.62a1.2 1.2 0 0 0-.87.4 3.62 3.62 0 0 0-1.14 2.7 6.27 6.27 0 0 0 1.33 3.36 14.4 14.4 0 0 0 5.55 4.9c.78.33 1.39.53 1.86.68a4.5 4.5 0 0 0 2.05.13 3.36 3.36 0 0 0 2.2-1.55 2.74 2.74 0 0 0 .19-1.55c-.08-.13-.29-.21-.61-.37Z"/></svg>
               <span data-send-text>שלחו את השולחן למטבח</span>
             </a>
-            <p class="send-hint"><span data-send-hint>בחרו לפחות צלחת אחת — והשולחן יישלח בוואטסאפ לקבלה</span> · <button class="reset-link" type="button" data-reset>נקו את השולחן</button></p>
+            <p class="send-hint"><span data-send-hint role="status">בחרו לפחות צלחת אחת — והשולחן יישלח בוואטסאפ (הקבלה מאשרת)</span> · <button class="reset-link" type="button" data-reset>נקו את השולחן</button></p>
           </div>
         </div>
       </div>
@@ -433,18 +437,21 @@
         day: "2-digit", month: "2-digit", year: "numeric", weekday: "short", hour12: false
       }).formatToParts(new Date());
       var get = function(t){ var p = parts.find(function(x){ return x.type === t; }); return p ? p.value : ""; };
-      var h = parseInt(get("hour"), 10), m = parseInt(get("minute"), 10);
+      var h = parseInt(get("hour"), 10) % 24, m = parseInt(get("minute"), 10);
       var day = parseInt(get("day"), 10), mon = parseInt(get("month"), 10), yr = parseInt(get("year"), 10);
       var N = Math.floor((Date.UTC(yr, mon - 1, day) - Date.UTC(yr, 0, 1)) / 864e5) + 1;
       var decl = 23.45 * Math.PI / 180 * Math.sin(2 * Math.PI * (284 + N) / 365);
-      var hourAngle = (h + m / 60 - 12) * 15 * Math.PI / 180;
+      /* hour angle from UTC + Safed longitude (35.494E) — immune to zone offset and DST */
+      var u = new Date();
+      var solarH = u.getUTCHours() + u.getUTCMinutes() / 60 + 35.494 / 15;
+      var hourAngle = (solarH - 12) * 15 * Math.PI / 180;
       var elev = Math.asin(Math.sin(SAFED.lat) * Math.sin(decl) + Math.cos(SAFED.lat) * Math.cos(decl) * Math.cos(hourAngle)) * 180 / Math.PI;
-      return { h: h, m: m, elev: elev, hhmm: (h < 10 ? "0" + h : h) + ":" + (m < 10 ? "0" + m : m) };
+      return { h: h, m: m, yr: yr, mon: mon, day: day, elev: elev, hhmm: (h < 10 ? "0" + h : h) + ":" + (m < 10 ? "0" + m : m) };
     }
     function startDarkness(elev){
       if (elev > 15) return 0;
       if (elev > 0)  return (15 - elev) / 15 * 0.45;
-      if (elev > -10) return 0.45 + (-elev) / 10 * 0.35;
+      if (elev > -10) return 0.45 + (-elev) / 10 * 0.40;
       return 0.85;
     }
     function stateLine(elev, h){
@@ -454,20 +461,29 @@
       if (h < 8) return "עוד מעט בוקר · התנור כבר מתחמם";
       return "השמש שקעה · הבצק של מחר כבר תופח";
     }
-    var now = safedNow();
-    var startD = startDarkness(now.elev);
-    document.querySelector("[data-now-time]").textContent = now.hhmm;
-    document.querySelector("[data-now-state]").textContent = stateLine(now.elev, now.h);
+    var now, startD = 0.85;
+    try {
+      now = safedNow();
+      startD = startDarkness(now.elev);
+      document.querySelector("[data-now-time]").textContent = now.hhmm;
+      document.querySelector("[data-now-state]").textContent = stateLine(now.elev, now.h);
+    } catch (e) {
+      now = { h: 21, m: 0, yr: 2026, mon: 6, day: 11, elev: -20, hhmm: "—:—" };
+      document.querySelector("[data-now-state]").textContent = "ערב בצפת · הבצק של מחר כבר תופח";
+    }
     function tickClock(){
-      var n = safedNow();
-      document.querySelector("[data-clock-text]").textContent = "עכשיו בצפת · " + n.hhmm;
-      document.querySelector("[data-now-time]").textContent = n.hhmm;
+      try {
+        var n = safedNow();
+        document.querySelector("[data-clock-text]").textContent = "עכשיו בצפת · " + n.hhmm;
+        document.querySelector("[data-now-time]").textContent = n.hhmm;
+        document.querySelector("[data-now-state]").textContent = stateLine(n.elev, n.h);
+      } catch (e) {}
     }
     tickClock();
     setInterval(tickClock, 30000);
 
     /* ================= SMOOTH SCROLL ================= */
-    var lenis = null, preloaderDone = false;
+    var lenis = null;
     if (motion && typeof Lenis !== "undefined") {
       lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.95 });
       lenis.on("scroll", ScrollTrigger.update);
@@ -478,7 +494,9 @@
     }
     document.querySelectorAll('a[href^="#"]').forEach(function(a){
       a.addEventListener("click", function(e){
-        var target = document.querySelector(a.getAttribute("href"));
+        var href = a.getAttribute("href");
+        if (!href || href.charAt(0) !== "#" || href.length < 2) return;
+        var target = document.querySelector(href);
         if (!target) return;
         e.preventDefault();
         if (lenis) lenis.scrollTo(target, { offset: -16, duration: 1.4 });
@@ -494,13 +512,13 @@
     function finish(){
       if (done) return;
       done = true;
-      if (!motion) { pre.style.display = "none"; preloaderDone = true; return; }
+      if (!motion) { pre.style.display = "none"; return; }
       gsap.timeline()
         .to("[data-curve]", { attr: { d: "M0 0 H100 V2 Q50 12 0 2 Z" }, duration: 0.45, ease: "power2.in", delay: 0.15 }, 0)
         .to(pre, { yPercent: -112, duration: 1.05, ease: "power4.inOut" }, 0.15)
         .to("[data-curve]", { attr: { d: "M0 0 H100 V11 Q50 11 0 11 Z" }, duration: 0.4, ease: "power2.out" }, "-=0.35")
         .add(introReveal(), "-=0.8")
-        .add(function(){ pre.style.display = "none"; preloaderDone = true; if (lenis) lenis.start(); });
+        .add(function(){ pre.style.display = "none"; if (lenis) lenis.start(); });
     }
     function introReveal(){
       return gsap.timeline()
@@ -525,10 +543,13 @@
       var c = document.getElementById("cityCanvas");
       if (c) c.style.display = "none";
       document.querySelector("[data-city-fallback]").style.display = "block";
-      ["[data-cap-a]", "[data-cap-b]"].forEach(function(s){
-        var el = document.querySelector(s);
-        el.style.opacity = 1; el.style.transform = "none";
-      });
+      /* with GSAP alive the hoisted overlay scrub manages the captions */
+      if (!hasGSAP || reduced) {
+        ["[data-cap-a]", "[data-cap-b]"].forEach(function(s){
+          var el = document.querySelector(s);
+          el.style.opacity = 1; el.style.transform = "none";
+        });
+      }
     }
     function loadCity(){
       if (cityStarted) return;
@@ -555,6 +576,54 @@
       };
     }
 
+    /* shared walk state — written by the scroll scrub, read by the renderer */
+    var progress = { t: reduced ? 0.6 : 0 };
+    var cityInView = true;
+
+    /* overlay choreography lives OUTSIDE initCity: it must run even if Three.js never loads */
+    if (hasGSAP) {
+      var setIntro = gsap.quickSetter("[data-intro]", "css");
+      var setCue = gsap.quickSetter("[data-cue]", "css");
+      var setCapA = gsap.quickSetter("[data-cap-a]", "css");
+      var setCapB = gsap.quickSetter("[data-cap-b]", "css");
+      var setThru = gsap.quickSetter("[data-thru]", "opacity");
+      var band = function(p, a, b, c, dd){
+        if (p < a) return 0;
+        if (p < b) return (p - a) / (b - a);
+        if (p < c) return 1;
+        if (p < dd) return 1 - (p - c) / (dd - c);
+        return 0;
+      };
+      var overlays = function(p){
+        var intro = 1 - Math.min(1, p / 0.12);
+        setIntro({ opacity: intro, y: -p * 60 });
+        setCue({ opacity: intro });
+        var a = band(p, 0.24, 0.32, 0.55, 0.63);
+        setCapA({ opacity: a, y: 24 * (1 - a) });
+        var bvis = band(p, 0.72, 0.8, 2, 3);
+        setCapB({ opacity: bvis, y: 24 * (1 - bvis) });
+        setThru(Math.max(0, (p - 0.88) / 0.12));
+      };
+      ScrollTrigger.create({
+        trigger: ".city-sec", start: "top top", end: "bottom bottom", scrub: 0.8,
+        onUpdate: function(self){
+          if (!reduced) { progress.t = self.progress; overlays(self.progress); }
+        }
+      });
+      ScrollTrigger.create({
+        trigger: ".city-sec", start: "top bottom", end: "bottom top",
+        onToggle: function(self){ cityInView = self.isActive; }
+      });
+      if (!reduced) {
+        overlays(0);
+      } else {
+        ["[data-cap-a]", "[data-cap-b]"].forEach(function(s){
+          var el = document.querySelector(s);
+          el.style.opacity = 1; el.style.transform = "none";
+        });
+      }
+    }
+
     var skySet = {
       day: function(v){ document.querySelector("[data-sky-day]").style.opacity = v; },
       dusk: function(v){ document.querySelector("[data-sky-dusk]").style.opacity = v; },
@@ -578,7 +647,7 @@
         renderer.outputEncoding = THREE.sRGBEncoding;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.12;
-        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.enabled = !lowEnd; /* shadow pass halves draw calls on weak GPUs */
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
         var scene = new THREE.Scene();
@@ -854,7 +923,6 @@
           alleyPoint(-26, 2.8), alleyPoint(-34, 2.9), alleyPoint(-40.5, 1.85)
         ]);
         path.getLengths();
-        var progress = { t: reduced ? 0.6 : 0 };
         var t0 = performance.now();
         function setCam(tt){
           var t = Math.min(progress.t, 1);
@@ -886,9 +954,8 @@
         size();
         window.addEventListener("resize", size);
 
-        var inView = true;
         renderer.setAnimationLoop(function(){
-          if (!inView || document.hidden) return;
+          if (!cityInView || document.hidden) return;
           var tt = (performance.now() - t0) * 0.001;
           /* darkness scalar: real now + scroll walks deeper into night */
           var d = Math.min(1, startD + (1 - startD) * Math.min(progress.t * 1.15, 1));
@@ -904,7 +971,7 @@
           starMat.opacity = Math.max(0, (d - 0.62) / 0.38) * 0.9;
           moon.material.opacity = Math.max(0, (d - 0.58) / 0.42) * 0.9;
           var nightAmt = Math.max(0, (d - 0.5) / 0.5);
-          glow.intensity = 0.25 + 1.6 * nightAmt + Math.sin(tt * 4) * 0.12 * nightAmt;
+          glow.intensity = 0.25 + 1.6 * nightAmt + (reduced ? 0 : Math.sin(tt * 4) * 0.12 * nightAmt);
           signLight.intensity = 1.4 * nightAmt;
           var arrive = (1 - Math.pow(1 - Math.min(progress.t, 1), 1.65));
           arrive = Math.max(0, (arrive - 0.72) / 0.28);
@@ -924,65 +991,21 @@
           renderer.render(scene, camera);
         });
 
-        if (hasGSAP) {
-          /* one master scrub: camera + every overlay band derives from p (deterministic) */
-          var setIntro = gsap.quickSetter("[data-intro]", "css");
-          var setCue = gsap.quickSetter("[data-cue]", "css");
-          var setCapA = gsap.quickSetter("[data-cap-a]", "css");
-          var setCapB = gsap.quickSetter("[data-cap-b]", "css");
-          var setThru = gsap.quickSetter("[data-thru]", "opacity");
-          function band(p, a, b, c, dd){
-            if (p < a) return 0;
-            if (p < b) return (p - a) / (b - a);
-            if (p < c) return 1;
-            if (p < dd) return 1 - (p - c) / (dd - c);
-            return 0;
-          }
-          function overlays(p){
-            var intro = 1 - Math.min(1, p / 0.12);
-            setIntro({ opacity: intro, y: -p * 60 });
-            setCue({ opacity: intro });
-            var a = band(p, 0.24, 0.32, 0.55, 0.63);
-            setCapA({ opacity: a, y: 24 * (1 - a) });
-            var bvis = band(p, 0.72, 0.8, 2, 3);
-            setCapB({ opacity: bvis, y: 24 * (1 - bvis) });
-            setThru(Math.max(0, (p - 0.88) / 0.12));
-          }
-          ScrollTrigger.create({
-            trigger: ".city-sec", start: "top top", end: "bottom bottom", scrub: 0.8,
-            onUpdate: function(self){
-              if (!reduced) { progress.t = self.progress; overlays(self.progress); }
-            }
-          });
-          ScrollTrigger.create({
-            trigger: ".city-sec", start: "top bottom", end: "bottom top",
-            onToggle: function(self){ inView = self.isActive; }
-          });
-          if (!reduced) {
-            overlays(0);
-          } else {
-            ["[data-cap-a]", "[data-cap-b]"].forEach(function(s){
-              var el = document.querySelector(s);
-              el.style.opacity = 1; el.style.transform = "none";
-            });
-          }
-          ScrollTrigger.refresh();
-        }
+        if (hasGSAP) ScrollTrigger.refresh();
       } catch (err) { cityFallback(); }
     }
 
     /* ================= TOMORROW'S TABLE — the game ================= */
     var PLATES = [
-      { id: "bread",   label: "לחם הבית",        img: "img/homemade-bread-800.webp",   x: 8  },
-      { id: "salad",   label: "סלט ירוק",         img: "img/green-salad.jpg",           x: 20 },
-      { id: "feta",    label: "גבינות הגליל",     img: "img/feta-tomatoes.jpg",         x: 32 },
-      { id: "salatim", label: "סלטים וממרחים",    img: "img/salatim-closeup-800.webp",  x: 44 },
-      { id: "shak",    label: "שקשוקה וביצים",    img: "img/table-for-four-800.webp",   x: 56 },
-      { id: "chef",    label: "חציל בטחינה",      img: "img/eggplant-tahini-800.webp",  x: 68 },
-      { id: "labneh",  label: "לבנה וזיתים",      img: "img/mezze-yogurt-800.webp",     x: 80 },
-      { id: "sweet",   label: "מתוקים וקפה",      img: "img/specialty-loaf-800.webp",   x: 92 }
+      { id: "bread",   label: "לחם הבית",        img: "img/th/bread.jpg",   x: 8,  y: 78 },
+      { id: "salad",   label: "סלט ירוק",         img: "img/th/salad.jpg",   x: 20, y: 90 },
+      { id: "feta",    label: "גבינות הגליל",     img: "img/th/feta.jpg",    x: 32, y: 78 },
+      { id: "salatim", label: "סלטים וממרחים",    img: "img/th/salatim.jpg", x: 44, y: 90 },
+      { id: "shak",    label: "שקשוקה וביצים",    img: "img/th/shak.jpg",    x: 56, y: 78 },
+      { id: "chef",    label: "חציל בטחינה",      img: "img/th/chef.jpg",    x: 68, y: 90 },
+      { id: "labneh",  label: "לבנה וזיתים",      img: "img/th/labneh.jpg",  x: 80, y: 78 },
+      { id: "sweet",   label: "מתוקים וקפה",      img: "img/th/sweet.jpg",   x: 92, y: 90 }
     ];
-    var TOKEN_Y = 84;
     var placed = {};
     var diners = 2;
     var dayChoice = null;
@@ -1012,7 +1035,9 @@
       t.className = "token";
       t.dataset.plate = p.id;
       t.style.insetInlineStart = p.x + "%";
-      t.style.top = TOKEN_Y + "%";
+      t.style.top = p.y + "%";
+      t.tabIndex = -1;
+      t.setAttribute("aria-hidden", "true");
       t.setAttribute("aria-label", "הסירו את " + p.label + " מהשולחן");
       t.innerHTML = '<span class="t-ph"><img src="' + p.img + '" alt="" loading="lazy" decoding="async"></span>' +
                     '<span class="t-lb">' + p.label + '</span>';
@@ -1049,6 +1074,9 @@
       p.trayEl.classList.toggle("is-placed", placed[id]);
       p.trayEl.setAttribute("aria-pressed", String(placed[id]));
       p.tokenEl.classList.toggle("on", placed[id]);
+      p.tokenEl.tabIndex = placed[id] ? 0 : -1;
+      p.tokenEl.setAttribute("aria-hidden", String(!placed[id]));
+      if (!placed[id] && document.activeElement === p.tokenEl) p.trayEl.focus();
       clink(placed[id]);
       update();
     }
@@ -1060,7 +1088,8 @@
       gameSec.classList.toggle("is-dawn", dawn > 0.55);
       var left = PLATES.length - n;
       if (n === 0) counter.textContent = "עוד 8 צלחות עד הזריחה";
-      else if (left > 0) counter.textContent = "עוד " + left + " " + (left === 1 ? "צלחת" : "צלחות") + " עד הזריחה";
+      else if (left > 1) counter.textContent = "עוד " + left + " צלחות עד הזריחה";
+      else if (left === 1) counter.textContent = "עוד צלחת אחת עד הזריחה";
       else counter.textContent = "✦ ויהי בוקר ✦";
       var title = document.querySelector("[data-game-title]");
       var sub = document.querySelector("[data-game-sub]");
@@ -1098,14 +1127,19 @@
     var dateFmt = new Intl.DateTimeFormat("he-IL", { day: "numeric", month: "numeric", timeZone: "Asia/Jerusalem" });
     for (var di = 1; di <= 4; di++) {
       (function(di){
-        var dt = new Date(Date.now() + di * 864e5);
+        /* anchor on Israel's calendar date (UTC-noon stamp) — DST and visitor-TZ safe */
+        var dt = new Date(Date.UTC(now.yr, now.mon - 1, now.day + di, 12));
         var label = (di === 1 ? "מחר · " : di === 2 ? "מחרתיים · " : "") + dayFmt.format(dt) + " " + dateFmt.format(dt);
         var chip = document.createElement("button");
         chip.type = "button";
         chip.textContent = label;
+        chip.setAttribute("aria-pressed", "false");
         chip.addEventListener("click", function(){
           dayChoice = label;
-          daysWrap.querySelectorAll("button").forEach(function(c){ c.classList.toggle("on", c === chip); });
+          daysWrap.querySelectorAll("button").forEach(function(c){
+            c.classList.toggle("on", c === chip);
+            c.setAttribute("aria-pressed", String(c === chip));
+          });
           refreshSend();
         });
         daysWrap.appendChild(chip);
@@ -1118,11 +1152,15 @@
       var ok = n > 0 && dayChoice;
       sendBtn.setAttribute("aria-disabled", ok ? "false" : "true");
       var hint = document.querySelector("[data-send-hint]");
-      if (!ok) hint.textContent = "בחרו לפחות צלחת אחת — והשולחן יישלח בוואטסאפ לקבלה";
-      else hint.textContent = n === PLATES.length ? "השולחן מלא — המטבח כבר יידע מה לאפות" : "אפשר לשלוח — או להמשיך למלא את השולחן";
+      if (!ok) {
+        hint.textContent = "בחרו לפחות צלחת אחת — והשולחן יישלח בוואטסאפ (הקבלה מאשרת)";
+        sendBtn.removeAttribute("href");
+        return;
+      }
+      hint.textContent = n === PLATES.length ? "השולחן מלא — במטבח כבר יידעו מה לאפות" : "אפשר לשלוח — או להמשיך למלא את השולחן";
       var dishes = PLATES.filter(function(p){ return placed[p.id]; }).map(function(p){ return p.label; });
       var msg = "שלום! ערכתי את שולחן המחר בלה בופה ✦ " + dishes.join(", ") +
-                " ✦ " + (dayChoice || "") + " ✦ " + diners + " סועדים. תודה!";
+                " ✦ " + dayChoice + " ✦ " + diners + " סועדים. תודה!";
       sendBtn.href = WA_BASE + "?text=" + encodeURIComponent(msg);
     }
     document.querySelector("[data-reset]").addEventListener("click", function(){
@@ -1131,6 +1169,8 @@
         p.trayEl.classList.remove("is-placed");
         p.trayEl.setAttribute("aria-pressed", "false");
         p.tokenEl.classList.remove("on");
+        p.tokenEl.tabIndex = -1;
+        p.tokenEl.setAttribute("aria-hidden", "true");
       });
       update();
     });
@@ -1153,6 +1193,10 @@
       });
       document.querySelector("[data-intro]").style.opacity = 1;
     }
+
+    /* header WhatsApp carries a friendly prefill too */
+    document.querySelector("[data-wa-link]").href =
+      WA_BASE + "?text=" + encodeURIComponent("שלום! אשמח להזמין ארוחת בוקר בלה בופה — The Way Inn, צפת");
 
     document.querySelector("[data-year]").textContent = new Date().getFullYear();
   })();
